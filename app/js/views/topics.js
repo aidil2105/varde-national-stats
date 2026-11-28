@@ -67,7 +67,7 @@ export function renderTopics(root, initialDomain = 'all') {
               <div class="kpi-value num">${ind.latestValue}</div>
               <span class="delta-${trendClass}" style="font-size:0.76rem;">${ind.yoyDelta}</span>
             </div>
-            ${renderSparkline(vals, trendClass === 'down' ? '#C94A29' : '#135D76')}
+            ${renderSparkline(vals, trendClass === 'down' ? '#D94E28' : '#126B82')}
           </div>
           <div class="kpi-foot">
             <span>${ind.source}</span>

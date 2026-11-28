@@ -12,15 +12,13 @@ export function renderOverview(root) {
   let horizon = 11;
 
   root.innerHTML = `
-    <div class="container">
+    <div class="workspace-inner">
       <div class="front-header">
         <div>
           <h1>Norway National Statistics</h1>
           <p class="front-deck">Verified macroeconomic accounts, consumer price dynamics, labour participation, and regional statistics across all 11 counties (2015–2026).</p>
         </div>
-        <div class="front-actions">
-          <a class="btn btn-primary" href="#/indicator/mainland-gdp-growth">Open data explorer</a>
-        </div>
+        <button type="button" class="btn btn-primary" id="explore-btn">Explore 16 series</button>
       </div>
 
       <section class="kpi-ledger" aria-label="Headline national indicators">
@@ -32,11 +30,10 @@ export function renderOverview(root) {
             </div>
             <div class="ledger-mid">
               <span class="ledger-val num">${k.value}</span>
-              ${renderSparkline(k.spark, k.trend === 'down' ? '#C94A29' : '#135D76', 'ledger-spark')}
+              ${renderSparkline(k.spark, k.trend === 'down' ? '#D94E28' : '#126B82', 'ledger-spark')}
             </div>
             <div class="ledger-foot">
               <span class="delta-${k.trend}">${k.delta}</span>
-              <span style="color:var(--ink-muted)">${k.source.split('·')[0].trim()}</span>
             </div>
           </a>
         `).join('')}
@@ -49,7 +46,7 @@ export function renderOverview(root) {
               <h2 id="overview-chart-title" class="panel-title"></h2>
               <p id="overview-chart-sub" class="panel-caption"></p>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
               <div class="segmented" role="group" aria-label="Dataset switch">
                 <button class="seg-btn active" type="button" data-series="macro">GDP &amp; CPI</button>
                 <button class="seg-btn" type="button" data-series="labour">Labour Market</button>
@@ -63,14 +60,14 @@ export function renderOverview(root) {
             </div>
           </div>
           <div class="chart-toolbar">
-            <div id="overview-readout" class="hover-readout">Hover over any year to inspect values</div>
-            <a class="btn btn-outline" id="overview-explore-link" href="#/indicator/mainland-gdp-growth" style="min-height:32px;padding:4px 10px;">Inspect series &amp; CSV →</a>
+            <div id="overview-readout" class="hover-readout">Hover over any year to inspect coordinates</div>
+            <a class="btn btn-outline" id="overview-explore-link" href="#/indicator/mainland-gdp-growth" style="min-height:30px;padding:4px 10px;">Inspect table &amp; CSV →</a>
           </div>
           <div id="overview-chart-box"></div>
         </div>
 
         <aside class="panel">
-          <div class="panel-head" style="margin-bottom:6px;">
+          <div class="panel-head" style="margin-bottom:4px;">
             <h2 class="panel-title">Structural Accounts</h2>
             <span class="panel-caption" style="margin:0;">2025–2026</span>
           </div>
@@ -93,8 +90,8 @@ export function renderOverview(root) {
               </div>
             `).join('')}
           </div>
-          <div style="margin-top:10px;font-size:var(--text-sm);">
-            <a href="#/releases">View all 10 scheduled releases →</a>
+          <div style="margin-top:8px;font-size:var(--text-sm);">
+            <a href="#/releases">All 10 releases →</a>
           </div>
         </aside>
       </section>
@@ -167,9 +164,8 @@ export function renderOverview(root) {
     const start = Math.max(0, cfg.years.length - horizon);
     const years = cfg.years.slice(start);
     const series = cfg.series.map((s) => ({ ...s, values: s.values.slice(start) }));
-    // Re-tint series to committed Nordic Cobalt + Vermilion palette
-    if (series[0]) series[0].color = activeSeriesKey === 'energy' ? '#186A3B' : '#135D76';
-    if (series[1]) series[1].color = '#C94A29';
+    if (series[0]) series[0].color = activeSeriesKey === 'energy' ? '#16683B' : '#126B82';
+    if (series[1]) series[1].color = '#D94E28';
 
     titleEl.textContent = cfg.title;
     subEl.textContent = cfg.subtitle;
@@ -181,7 +177,7 @@ export function renderOverview(root) {
     };
     showReadout(years.length - 1);
     const refLine = activeSeriesKey === 'macro' ? { value: 2.0, label: '2.0% inflation target' } : null;
-    renderLineChart(chartBox, { labels: years, series, unit: cfg.unit, height: 242, refLine, onHover: showReadout });
+    renderLineChart(chartBox, { labels: years, series, unit: cfg.unit, height: 245, refLine, onHover: showReadout });
   }
 
   root.querySelectorAll('[data-series]').forEach((btn) => {
@@ -198,6 +194,10 @@ export function renderOverview(root) {
       root.querySelectorAll('[data-horizon]').forEach((b) => b.classList.toggle('active', b === btn));
       paintChart();
     });
+  });
+
+  root.querySelector('#explore-btn').addEventListener('click', () => {
+    window.location.hash = '#/indicator/mainland-gdp-growth';
   });
 
   paintChart();

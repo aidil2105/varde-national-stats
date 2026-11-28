@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "app/index.html"
+        ],
+        "createdAt": "2026-11-28T16:19:52.454Z",
+        "reason": "False positive: footer-grid already has padding-bottom 18px inside site-footer padding 26px 0 18px"
+      }
+    ]
+  }
+}

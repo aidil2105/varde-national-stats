@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T16:50:00Z",
+  "title": "Design System: Varde — Norway National Statistics Observatory",
+  "extensions": {
+    "colorMeta": {
+      "hydrographic-teal": {
+        "role": "primary",
+        "displayName": "Hydrographic Teal",
+        "canonical": "#126B82",
+        "tonalRamp": [
+          "oklch(20% 0.045 215)",
+          "oklch(29% 0.068 215)",
+          "oklch(38% 0.085 215)",
+          "oklch(48% 0.091 215)",
+          "oklch(58% 0.082 215)",
+          "oklch(70% 0.062 215)",
+          "oklch(83% 0.036 215)",
+          "oklch(94% 0.014 215)"
+        ]
+      },
+      "vermilion-ink": {
+        "role": "primary",
+        "displayName": "Vermilion Ink",
+        "canonical": "#B93F1E",
+        "tonalRamp": [
+          "oklch(22% 0.060 35)",
+          "oklch(32% 0.095 35)",
+          "oklch(42% 0.130 35)",
+          "oklch(50% 0.152 35)",
+          "oklch(60% 0.145 35)",
+          "oklch(72% 0.105 35)",
+          "oklch(84% 0.055 35)",
+          "oklch(95% 0.018 35)"
+        ]
+      },
+      "signal-vermilion": {
+        "role": "primary",
+        "displayName": "Signal Vermilion",
+        "canonical": "#D94E28",
+        "tonalRamp": [
+          "oklch(24% 0.065 34)",
+          "oklch(35% 0.105 34)",
+          "oklch(47% 0.145 34)",
+          "oklch(58% 0.168 34)",
+          "oklch(66% 0.150 34)",
+          "oklch(76% 0.105 34)",
+          "oklch(86% 0.052 34)",
+          "oklch(95% 0.018 34)"
+        ]
+      },
+      "fjord-pine": {
+        "role": "secondary",
+        "displayName": "Fjord Pine",
+        "canonical": "#16683B",
+        "tonalRamp": [
+          "oklch(20% 0.048 152)",
+          "oklch(29% 0.074 152)",
+          "oklch(38% 0.094 152)",
+          "oklch(45% 0.105 152)",
+          "oklch(56% 0.092 152)",
+          "oklch(69% 0.068 152)",
+          "oklch(82% 0.038 152)",
+          "oklch(94% 0.014 152)"
+        ]
+      },
+      "crimson-alert": {
+        "role": "secondary",
+        "displayName": "Crimson Alert",
+        "canonical": "#B22D25",
+        "tonalRamp": [
+          "oklch(20% 0.060 27)",
+          "oklch(30% 0.100 27)",
+          "oklch(40% 0.140 27)",
+          "oklch(47% 0.162 27)",
+          "oklch(58% 0.142 27)",
+          "oklch(70% 0.098 27)",
+          "oklch(83% 0.050 27)",
+          "oklch(94% 0.016 27)"
+        ]
+      },
+      "arctic-navy": {
+        "role": "neutral",
+        "displayName": "Arctic Navy",
+        "canonical": "#081B2C",
+        "tonalRamp": [
+          "oklch(15% 0.032 242)",
+          "oklch(21% 0.042 242)",
+          "oklch(30% 0.045 242)",
+          "oklch(42% 0.040 242)",
+          "oklch(55% 0.032 242)",
+          "oklch(68% 0.024 242)",
+          "oklch(82% 0.014 242)",
+          "oklch(95% 0.006 242)"
+        ]
+      },
+      "midnight-slate": {
+        "role": "neutral",
+        "displayName": "Midnight Slate",
+        "canonical": "#102C45",
+        "tonalRamp": [
+          "oklch(18% 0.038 242)",
+          "oklch(28% 0.052 242)",
+          "oklch(38% 0.050 242)",
+          "oklch(50% 0.042 242)",
+          "oklch(62% 0.032 242)",
+          "oklch(74% 0.022 242)",
+          "oklch(85% 0.012 242)",
+          "oklch(95% 0.006 242)"
+        ]
+      },
+      "glacier-paper": {
+        "role": "neutral",
+        "displayName": "Glacier Paper",
+        "canonical": "#F3F7FA",
+        "tonalRamp": [
+          "oklch(18% 0.014 235)",
+          "oklch(30% 0.016 235)",
+          "oklch(44% 0.015 235)",
+          "oklch(58% 0.013 235)",
+          "oklch(72% 0.011 235)",
+          "oklch(84% 0.009 235)",
+          "oklch(92% 0.007 235)",
+          "oklch(97% 0.006 235)"
+        ]
+      },
+      "plotting-white": {
+        "role": "neutral",
+        "displayName": "Plotting White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(16% 0.000 0)",
+          "oklch(28% 0.000 0)",
+          "oklch(42% 0.000 0)",
+          "oklch(56% 0.000 0)",
+          "oklch(70% 0.000 0)",
+          "oklch(82% 0.000 0)",
+          "oklch(92% 0.000 0)",
+          "oklch(100% 0.000 0)"
+        ]
+      },
+      "frost-wash": {
+        "role": "neutral",
+        "displayName": "Frost Wash",
+        "canonical": "#E7EFF4",
+        "tonalRamp": [
+          "oklch(18% 0.018 235)",
+          "oklch(30% 0.020 235)",
+          "oklch(44% 0.019 235)",
+          "oklch(58% 0.017 235)",
+          "oklch(72% 0.015 235)",
+          "oklch(84% 0.013 235)",
+          "oklch(94% 0.011 235)",
+          "oklch(97% 0.006 235)"
+        ]
+      },
+      "ice-tint": {
+        "role": "neutral",
+        "displayName": "Ice Tint",
+        "canonical": "#E3F0F4",
+        "tonalRamp": [
+          "oklch(19% 0.022 215)",
+          "oklch(31% 0.024 215)",
+          "oklch(44% 0.023 215)",
+          "oklch(58% 0.021 215)",
+          "oklch(72% 0.019 215)",
+          "oklch(84% 0.017 215)",
+          "oklch(94% 0.015 215)",
+          "oklch(97% 0.008 215)"
+        ]
+      },
+      "slate-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#324A5E",
+        "tonalRamp": [
+          "oklch(18% 0.028 238)",
+          "oklch(29% 0.036 238)",
+          "oklch(40% 0.041 238)",
+          "oklch(52% 0.036 238)",
+          "oklch(64% 0.028 238)",
+          "oklch(76% 0.020 238)",
+          "oklch(86% 0.012 238)",
+          "oklch(95% 0.005 238)"
+        ]
+      },
+      "steel-muted": {
+        "role": "neutral",
+        "displayName": "Steel Muted",
+        "canonical": "#506678",
+        "tonalRamp": [
+          "oklch(18% 0.024 238)",
+          "oklch(30% 0.030 238)",
+          "oklch(42% 0.034 238)",
+          "oklch(50% 0.035 238)",
+          "oklch(62% 0.028 238)",
+          "oklch(74% 0.020 238)",
+          "oklch(85% 0.012 238)",
+          "oklch(95% 0.005 238)"
+        ]
+      },
+      "coordinate-hairline": {
+        "role": "neutral",
+        "displayName": "Coordinate Hairline",
+        "canonical": "#CFD9E2",
+        "tonalRamp": [
+          "oklch(18% 0.016 238)",
+          "oklch(30% 0.018 238)",
+          "oklch(44% 0.018 238)",
+          "oklch(58% 0.017 238)",
+          "oklch(72% 0.016 238)",
+          "oklch(88% 0.015 238)",
+          "oklch(93% 0.010 238)",
+          "oklch(97% 0.005 238)"
+        ]
+      },
+      "border-steel": {
+        "role": "neutral",
+        "displayName": "Border Steel",
+        "canonical": "#AAB9C7",
+        "tonalRamp": [
+          "oklch(18% 0.020 238)",
+          "oklch(30% 0.022 238)",
+          "oklch(44% 0.022 238)",
+          "oklch(58% 0.022 238)",
+          "oklch(72% 0.021 238)",
+          "oklch(78% 0.021 238)",
+          "oklch(88% 0.013 238)",
+          "oklch(95% 0.006 238)"
+        ]
+      },
+      "rail-slate": {
+        "role": "neutral",
+        "displayName": "Rail Slate",
+        "canonical": "#C7D7E4",
+        "tonalRamp": [
+          "oklch(18% 0.022 238)",
+          "oklch(30% 0.024 238)",
+          "oklch(44% 0.024 238)",
+          "oklch(58% 0.024 238)",
+          "oklch(72% 0.023 238)",
+          "oklch(86% 0.023 238)",
+          "oklch(92% 0.013 238)",
+          "oklch(97% 0.006 238)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Primary route headers (.front-header h1, .page-header h1) set in Source Serif 4."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Panel titles, section headings, and the VARDE rail wordmark in Source Serif 4."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and domain matrix titles in Public Sans, paired with bold tabular-nums metric readouts."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Workspace prose, methodology notes, navigation links, and form control values."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, segmented switches, filter pills, table cells, period metadata, and tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 3px rgba(8, 27, 44, 0.06)",
+        "purpose": "Resting grounding edge under .kpi-ledger, .panel, .panel-soft, and .kpi-card."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 10px 26px rgba(8, 27, 44, 0.10)",
+        "purpose": "Floating .search-dropdown popover and hovered .kpi-card lift state."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-editorial",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Decelerated easing on link color transitions (160ms) and directory card hover lift (150ms)."
+      },
+      {
+        "name": "ease-control",
+        "value": "150ms ease",
+        "purpose": "Default hover/active background and border transitions on buttons, nav items, and matrix cells."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none !important; animation: none !important",
+        "purpose": "Global @media (prefers-reduced-motion: reduce) override disabling all motion."
+      }
+    ],
+    "breakpoints": [
+      { "name": "tablet-stage", "value": "1120px" },
+      { "name": "rail-collapse", "value": "960px" },
+      { "name": "mobile-compact", "value": "640px" },
+      { "name": "svg-compact", "value": "520px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast Vermilion Ink CTA for primary exploration and CSV export actions.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-primary\">Explore 16 series</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 7px 14px; border-radius: var(--radius-sm, 4px); font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: var(--text-sm, 0.8125rem); font-weight: 700; border: 1px solid transparent; cursor: pointer; transition: background 150ms ease, border-color 150ms ease, transform 120ms ease; } .ds-btn-primary { background: var(--vermilion-ink, #B93F1E); color: #FFFFFF; } .ds-btn-primary:hover { background: #9B3417; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--vermilion, #D94E28); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action button on Plotting White with Border Steel stroke for table inspection, citation copy, and JSON export.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-outline\">Inspect table &amp; CSV →</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 7px 14px; border-radius: var(--radius-sm, 4px); font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: var(--text-sm, 0.8125rem); font-weight: 700; border: 1px solid transparent; cursor: pointer; transition: background 150ms ease, border-color 150ms ease, transform 120ms ease; } .ds-btn-outline { background: var(--bg-surface, #FFFFFF); color: var(--navy, #081B2C); border-color: var(--border-strong, #AAB9C7); } .ds-btn-outline:hover { background: var(--bg-subtle, #E7EFF4); border-color: var(--navy, #081B2C); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 2px solid var(--vermilion, #D94E28); outline-offset: 2px; }"
+    },
+    {
+      "name": "Rail Search Input",
+      "kind": "input",
+      "refersTo": "input-search-rail",
+      "description": "Dark-mode indicator and county quick-search input embedded in the Arctic Navy command rail.",
+      "html": "<input class=\"ds-search-input\" type=\"search\" placeholder=\"Search 16 series…\" aria-label=\"Search indicators and regions\">",
+      "css": ".ds-search-input { width: 100%; min-height: 36px; padding: 6px 10px; border: 1px solid #244764; border-radius: var(--radius-sm, 4px); background: var(--navy-elevated, #102C45); color: #FFFFFF; caret-color: var(--vermilion, #D94E28); font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: var(--text-sm, 0.8125rem); } .ds-search-input::placeholder { color: #93B4CA; } .ds-search-input:focus { border-color: #6CC7DB; outline: none; } .ds-search-input:focus-visible { outline: 2px solid #6CC7DB; outline-offset: 1px; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented-group",
+      "description": "Compact switch track for chart series mode, horizon window (5Y / 8Y / All), and release status toggles.",
+      "html": "<div class=\"ds-segmented\" role=\"group\" aria-label=\"Time horizon\"><button class=\"ds-seg-btn\" type=\"button\">5Y</button><button class=\"ds-seg-btn\" type=\"button\">8Y</button><button class=\"ds-seg-btn active\" type=\"button\">All</button></div>",
+      "css": ".ds-segmented { display: inline-flex; flex-wrap: wrap; gap: 2px; background: var(--bg-subtle, #E7EFF4); padding: 3px; border-radius: var(--radius-sm, 4px); } .ds-seg-btn { border: 0; background: transparent; color: var(--ink-secondary, #324A5E); padding: 5px 9px; border-radius: 3px; font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: var(--text-sm, 0.8125rem); font-weight: 600; cursor: pointer; } .ds-seg-btn:hover { color: var(--navy, #081B2C); } .ds-seg-btn.active { background: var(--navy, #081B2C); color: #FFFFFF; } .ds-seg-btn:focus-visible { outline: 2px solid var(--vermilion, #D94E28); outline-offset: 1px; }"
+    },
+    {
+      "name": "Domain Filter Pill",
+      "kind": "chip",
+      "refersTo": "filter-pill",
+      "description": "Bordered selection pill used for domain filtering in Topics and quick county selection in Regions.",
+      "html": "<div class=\"ds-filter-pills\"><button type=\"button\" class=\"ds-filter-pill active\">All domains (16)</button><button type=\"button\" class=\"ds-filter-pill\">Economy &amp; Accounts</button></div>",
+      "css": ".ds-filter-pills { display: flex; flex-wrap: wrap; gap: 6px; } .ds-filter-pill { border: 1px solid var(--border-strong, #AAB9C7); background: var(--bg-surface, #FFFFFF); color: var(--ink-secondary, #324A5E); padding: 5px 10px; border-radius: var(--radius-sm, 4px); font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: var(--text-sm, 0.8125rem); font-weight: 600; cursor: pointer; transition: border-color 150ms ease, color 150ms ease; } .ds-filter-pill:hover { border-color: var(--navy, #081B2C); color: var(--navy, #081B2C); } .ds-filter-pill.active { background: var(--navy, #081B2C); color: #FFFFFF; border-color: var(--navy, #081B2C); } .ds-filter-pill:focus-visible { outline: 2px solid var(--vermilion, #D94E28); outline-offset: 2px; }"
+    },
+    {
+      "name": "Analytical Plotting Panel",
+      "kind": "card",
+      "refersTo": "panel-plate",
+      "description": "Square archival data plate with coordinate hairline border and 2px Arctic Navy top rule.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-head\"><div><h2 class=\"ds-panel-title\">Mainland GDP Growth vs Core CPI-ATE</h2><p class=\"ds-panel-caption\">National Accounts &amp; Prices · Annual % change</p></div></div><div class=\"ds-hover-readout\"><strong>2025</strong> — Mainland GDP: <strong>1.8</strong> · Core CPI-ATE: <strong>3.1</strong></div></section>",
+      "css": ".ds-panel { background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #CFD9E2); border-top: 2px solid var(--navy, #081B2C); border-radius: 0; padding: 15px 17px; box-shadow: var(--shadow-sm, 0 1px 3px rgba(8, 27, 44, 0.06)); } .ds-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; } .ds-panel-title { margin: 0; font-family: var(--font-serif, 'Source Serif 4', Georgia, serif); font-size: var(--text-heading, 1.22rem); font-weight: 700; color: var(--navy, #081B2C); line-height: 1.2; } .ds-panel-caption { margin: 3px 0 0; font-size: var(--text-sm, 0.8125rem); color: var(--ink-muted, #506678); } .ds-hover-readout { min-height: 28px; font-size: var(--text-sm, 0.8125rem); font-variant-numeric: tabular-nums; color: var(--ink-secondary, #324A5E); background: var(--bg-paper, #F3F7FA); border: 1px solid var(--border, #CFD9E2); border-radius: var(--radius-sm, 4px); padding: 4px 10px; }"
+    },
+    {
+      "name": "KPI Ledger Strip Cell",
+      "kind": "custom",
+      "refersTo": "kpi-card",
+      "description": "Interactive coordinate ledger cell pairing tabular metric readouts with an inline SVG sparkline.",
+      "html": "<a class=\"ds-ledger-cell\" href=\"#/indicator/mainland-gdp-growth\"><div><div class=\"ds-ledger-title\">Mainland GDP</div><div class=\"ds-ledger-period\">2025</div></div><div class=\"ds-ledger-mid\"><span class=\"ds-ledger-val\">+1.8%</span><svg class=\"ds-ledger-spark\" viewBox=\"0 0 104 32\" aria-hidden=\"true\"><path d=\"M4,20 L20,17 L36,19 L52,27 L68,10 L84,12 L100,15 L100,30 L4,30 Z\" fill=\"#126B82\" fill-opacity=\"0.12\"/><path d=\"M4,20 L20,17 L36,19 L52,27 L68,10 L84,12 L100,15\" fill=\"none\" stroke=\"#126B82\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"15\" r=\"2.5\" fill=\"#126B82\"/></svg></div><div class=\"ds-ledger-foot\"><span class=\"ds-delta-up\">+0.6 pp YoY</span></div></a>",
+      "css": ".ds-ledger-cell { display: flex; flex-direction: column; justify-content: space-between; width: 186px; padding: 10px 11px; background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #CFD9E2); border-radius: 0; color: var(--navy, #081B2C); text-decoration: none; transition: background 150ms ease; } .ds-ledger-cell:hover { background: var(--cobalt-soft, #E3F0F4); } .ds-ledger-cell:focus-visible { outline: 2px solid var(--vermilion, #D94E28); outline-offset: 2px; } .ds-ledger-title { font-size: 0.78rem; font-weight: 700; line-height: 1.2; } .ds-ledger-period { font-size: 0.72rem; color: var(--ink-muted, #506678); margin-top: 2px; } .ds-ledger-mid { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; margin: 7px 0 5px; } .ds-ledger-val { font-size: 1.08rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .ds-ledger-spark { width: 48px; height: 22px; flex-shrink: 0; } .ds-ledger-foot { font-size: 0.72rem; } .ds-delta-up { color: var(--green, #16683B); font-weight: 700; }"
+    },
+    {
+      "name": "Command Rail Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Persistent Arctic Navy left navigation rail with Varde cairn SVG mark, Hydrographic Teal active route, and 3px Signal Vermilion seam.",
+      "html": "<aside class=\"ds-command-rail\"><a class=\"ds-brand\" href=\"#/\"><svg viewBox=\"0 0 36 36\" width=\"32\" height=\"32\" aria-hidden=\"true\"><rect width=\"36\" height=\"36\" rx=\"5\" fill=\"#102C45\"/><path d=\"M18 6 L26 27 L10 27 Z\" fill=\"none\" stroke=\"#F3F7FA\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M14 19 L22 19 M12.5 23 L23.5 23\" stroke=\"#4DB1C7\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"11.5\" r=\"2\" fill=\"#D94E28\"/></svg><span class=\"ds-brand-copy\"><strong class=\"ds-brand-name\">VARDE</strong><span class=\"ds-brand-sub\">Norway Statistics</span></span></a><nav class=\"ds-primary-nav\"><a href=\"#/\" class=\"active\">Overview</a><a href=\"#/topics\">Topics (16)</a><a href=\"#/regions\">11 Regions</a></nav></aside>",
+      "css": ".ds-command-rail { width: 236px; background: var(--navy, #081B2C); color: #DCE6EE; border-right: 3px solid var(--vermilion, #D94E28); padding: 20px 16px 18px; display: flex; flex-direction: column; gap: 16px; } .ds-brand { display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; } .ds-brand-copy { display: flex; flex-direction: column; line-height: 1.1; } .ds-brand-name { font-family: var(--font-serif, 'Source Serif 4', Georgia, serif); font-size: 1.24rem; font-weight: 700; letter-spacing: 0.05em; } .ds-brand-sub { font-size: 0.72rem; color: #93B4CA; } .ds-primary-nav { display: flex; flex-direction: column; gap: 3px; } .ds-primary-nav a { display: flex; align-items: center; min-height: 38px; padding: 7px 11px; border-radius: var(--radius-sm, 4px); color: #C7D7E4; font-size: var(--text-body, 0.90rem); font-weight: 600; text-decoration: none; transition: background 150ms ease, color 150ms ease; } .ds-primary-nav a:hover { background: var(--navy-elevated, #102C45); color: #FFFFFF; } .ds-primary-nav a.active { background: var(--cobalt, #126B82); color: #FFFFFF; } .ds-primary-nav a:focus-visible { outline: 2px solid var(--vermilion, #D94E28); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Arctic Cartographic Folio",
+    "overview": "Varde treats Norwegian macroeconomic, demographic, and regional data as an active surveyor's plotting sheet rather than a generic card dashboard. A fixed Arctic navy command rail anchors the left edge with a signal-flare vermilion seam, opening immediately onto cool glacier-white plotting paper, hairlined coordinate ledgers, and crisp white data plates topped by `2px` ink rules.\n\nInformation density is high, disciplined, and unhurried. Every screen skips promotional hero chrome to present verified figures, source attribution, tabular numerals, and interactive SVG charts or choropleth maps on first load, backed by self-hosted fonts and zero external network dependencies.",
+    "keyCharacteristics": [
+      "Committed `236px` Arctic navy (`#081B2C`) left command rail bounded by a `3px` vermilion (`#D94E28`) structural seam.",
+      "Square-cornered white data plates (`0px` radius, `1px` coordinate hairlines, `2px` top ink rule) resting on cool plotting paper (`#F3F7FA`).",
+      "Authoritative editorial serif headlines (`Source Serif 4`) paired with aligned `tabular-nums` UI readouts (`Public Sans`).",
+      "Dual-tone vermilion hierarchy separating high-visibility graphic strokes (`#D94E28`) from WCAG AA white-text fills and labels (`#B93F1E`).",
+      "Responsive SVG charts and county cartography that adapt viewBox dimensions, tick density, and collision-free reference labels across desktop and compact screens."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Vermilion Contrast Rule",
+        "body": "Never place white text or white-background body copy directly on Signal Vermilion (`#D94E28`); reserve `#D94E28` for strokes, seams, focus outlines, and graphic marks, and switch to Vermilion Ink (`#B93F1E`) automatically for buttons, badges, and text labels.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hydrographic Sequence Rule",
+        "body": "Primary single-series trajectories always plot in Hydrographic Teal (`#126B82`) with `8%` fill wash (switching to Fjord Pine `#16683B` only for renewable energy series), while second-series overlays and benchmark thresholds always plot in vermilion so every comparison remains unambiguous without rainbow palettes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Ledger Rule",
+        "body": "Apply `font-variant-numeric: tabular-nums` (`.num`) to every KPI readout, table figure, release date, calculator output, and bulletin bar metric so stacked columns and live hover coordinate values never jitter horizontally.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Overflow Shell Rule",
+        "body": "Always pair `minmax(0, 1fr)` on the workspace grid track and `min-width: 0` on `.workspace-col` with `.table-wrap` horizontal scroll containers so wide tables and responsive SVGs never cause viewport horizontal overflow down to `390px`.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hairline Coordinate Rule",
+        "body": "Structural separation is achieved through `1px` `#CFD9E2` grid hairlines and `2px` `#081B2C` top accent rules—never heavy drop shadows or blurred glassmorphism.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square-Plate / Rounded-Control Rule",
+        "body": "Data containers and hairline grids stay strictly `0px` square, while actionable controls and overlays take `3px`–`6px` micro-radii so interactive affordances separate immediately from archival data surfaces.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do use Vermilion Ink (`#B93F1E`) for buttons, status labels, and SVG badge fills that carry white text or sit on white backgrounds, reserving Signal Vermilion (`#D94E28`) for borders, strokes, and focus rings.",
+      "Do keep data plates (`.panel`, `.panel-soft`, `.kpi-ledger`, `.domain-matrix`, `.kpi-card`) at `0px` border-radius with `1px solid #CFD9E2` hairlines and `2px solid #081B2C` top rules on primary analytical blocks.",
+      "Do mark all numerical values, table columns, dates, and live readouts with `.num` (`tabular-nums`) and load only self-hosted `.woff2` fonts from `app/fonts/`.",
+      "Do keep SVG charts accessible with keyboard-navigable `.chart-hit` regions, collision-tested reference labels, and `ResizeObserver` re-rendering for compact viewports (`<=520px`).",
+      "Do honor `@media (prefers-reduced-motion: reduce)` by disabling all CSS transitions and animations globally."
+    ],
+    "donts": [
+      "Don't round data panels or KPI cards into soft floating bubbles, or replace `1px` hairlines with heavy drop shadows.",
+      "Don't introduce external font CDNs, third-party charting libraries, or unattributed headline numbers without reference period and source metadata.",
+      "Don't add rainbow categorical palettes to multi-series charts; pair Hydrographic Teal (`#126B82`) with Signal Vermilion (`#D94E28`) or Fjord Pine (`#16683B`).",
+      "Don't duplicate series labels directly onto chart lines when hovering legend items; use stroke-width lifting (`4.5px` vs `1.6px`) and the live `.hover-readout` bar."
+    ]
+  }
+}

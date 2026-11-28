@@ -120,7 +120,7 @@ export function renderTools(root) {
     const chartPts = spanPts.length >= 2 ? spanPts : cpiSeries;
     renderLineChart(infChart, {
       labels: chartPts.map((p) => p.period),
-      series: [{ name: 'Headline CPI Index (2015=100)', color: '#146C78', values: chartPts.map((p) => p.value) }],
+      series: [{ name: 'Headline CPI Index (2015=100)', color: '#126B82', values: chartPts.map((p) => p.value) }],
       height: 220,
     });
   }
