@@ -4,17 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Varde — Norway National Statistics Observatory</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230D253F'/%3E%3Cpath d='M18 6 L26 27 L10 27 Z' fill='none' stroke='%23F7F6F2' stroke-width='2.4'/%3E%3Ccircle cx='18' cy='11.5' r='2' fill='%23E07A48'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%230B1B2B'/%3E%3Cpath d='M18 6 L26 27 L10 27 Z' fill='none' stroke='%23F7F8FA' stroke-width='2.4'/%3E%3Ccircle cx='18' cy='11.5' r='2' fill='%23C94A29'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to content</a>
 
-  <div class="ticker-bar" role="region" aria-label="Latest official release bulletin">
-    <div class="container ticker-inner">
-      <span class="ticker-tag">Bulletin · 2025–2026</span>
-      <span class="ticker-text">Mainland GDP +1.8% YoY · CPI-ATE +3.1% · AKU Unemployment 3.9% · Population 5.59M</span>
-      <a class="ticker-link" href="#/releases">Release calendar →</a>
+  <div class="bulletin-bar" role="region" aria-label="Latest statistical bulletin">
+    <div class="container bulletin-inner">
+      <div class="bulletin-left">
+        <span class="bulletin-lead">Q4 2025 / Jan 2026 Compendium</span>
+        <span class="bulletin-sep" aria-hidden="true">·</span>
+        <span class="bulletin-metrics num">Mainland GDP +1.8% · Core CPI-ATE 3.1% · AKU Unemployment 3.9% · Population 5.59M</span>
+      </div>
+      <a class="bulletin-link" href="#/releases">Release calendar →</a>
     </div>
   </div>
 
@@ -22,10 +25,10 @@
     <div class="container masthead-inner">
       <a class="brand" href="#/" aria-label="Varde Home">
         <svg class="brand-mark" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
-          <rect width="36" height="36" rx="8" fill="#0D253F"/>
-          <path d="M18 6 L26 27 L10 27 Z" fill="none" stroke="#F7F6F2" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M14 19 L22 19 M12.5 23 L23.5 23" stroke="#48B2BA" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="18" cy="11.5" r="1.8" fill="#E07A48"/>
+          <rect width="36" height="36" rx="6" fill="#0B1B2B"/>
+          <path d="M18 6 L26 27 L10 27 Z" fill="none" stroke="#F7F8FA" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M14 19 L22 19 M12.5 23 L23.5 23" stroke="#3E9BB3" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="18" cy="11.5" r="1.9" fill="#C94A29"/>
         </svg>
         <span class="brand-copy">
           <strong class="brand-name">VARDE</strong>
@@ -45,7 +48,7 @@
       <div class="header-actions">
         <div class="search-wrap">
           <label class="sr-only" for="global-search">Search indicators and regions</label>
-          <input id="global-search" class="search-input" type="search" placeholder="Search indicators..." autocomplete="off">
+          <input id="global-search" class="search-input" type="search" placeholder="Search indicators…" autocomplete="off">
           <div id="search-results" class="search-dropdown" hidden role="listbox" aria-label="Search suggestions"></div>
         </div>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
@@ -75,32 +78,32 @@
     <div class="container footer-grid">
       <div>
         <div class="footer-brand">VARDE · Norway National Statistics Observatory</div>
-        <p class="footer-note">Independent offline statistical compendium covering macroeconomic accounts, prices, labour, demographics, energy, trade, and Norway's 11 counties and regions. All figures carry explicit source attribution and reference year.</p>
+        <p class="footer-note">Offline statistical compendium covering national accounts, consumer prices, labour participation, demographics, clean energy, external trade, and Norway’s 11 statistical regions. Every figure carries source attribution and reference period.</p>
       </div>
       <div class="footer-cols">
         <div>
           <h4>Sections</h4>
           <ul>
-            <li><a href="#/">National Overview</a></li>
-            <li><a href="#/topics">Statistical Topics</a></li>
-            <li><a href="#/indicator/cpi-inflation">Data Explorer</a></li>
-            <li><a href="#/regions">Regional Atlas</a></li>
+            <li><a href="#/">National overview</a></li>
+            <li><a href="#/topics">Statistical topics</a></li>
+            <li><a href="#/indicator/cpi-inflation">Data explorer</a></li>
+            <li><a href="#/regions">Regional atlas</a></li>
           </ul>
         </div>
         <div>
           <h4>Reference</h4>
           <ul>
-            <li><a href="#/tools">Inflation Calculator</a></li>
-            <li><a href="#/tools">Housing Affordability</a></li>
-            <li><a href="#/releases">Release Calendar</a></li>
-            <li><a href="#/methodology">Methodology &amp; Standards</a></li>
+            <li><a href="#/tools">Inflation calculator</a></li>
+            <li><a href="#/tools">Housing affordability</a></li>
+            <li><a href="#/releases">Release calendar</a></li>
+            <li><a href="#/methodology">Methodology &amp; standards</a></li>
           </ul>
         </div>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>Reference cut-off: Q4 2025 / Early 2026 · Currency: Norwegian Krone (NOK)</span>
-      <span>100% Static Offline Web Application · Zero External Network Requests</span>
+      <span>Reference cut-off: Q4 2025 / Jan 2026 · Currency: Norwegian Krone (NOK)</span>
+      <span>Static offline compendium · Zero external requests</span>
     </div>
   </footer>
 

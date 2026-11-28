@@ -19,7 +19,7 @@ export function renderRegions(root, initialCode = 'oslo') {
       <div class="breadcrumb"><a href="#/">Overview</a> <span>/</span> <span>Regional Atlas &amp; Demographics</span></div>
       <div class="page-header">
         <h1>Regional Atlas &amp; Demographic Structure (2025–2026)</h1>
-        <p>Click any of Norway’s 11 regions on the map or table to inspect output, household income, housing prices, and compare two regions side by side.</p>
+        <p>Select any of Norway’s 11 regions on the choropleth map or region bar to inspect output, median income, dwelling prices, and compare two regions.</p>
       </div>
 
       <div class="regions-layout">
@@ -30,27 +30,27 @@ export function renderRegions(root, initialCode = 'oslo') {
               <p class="panel-caption">Source: Regional Accounts &amp; Register 2025</p>
             </div>
             <div class="field-group" style="min-width:190px;">
-              <label for="map-metric-select">Map Metric</label>
+              <label for="map-metric-select">Map metric</label>
               <select id="map-metric-select">
                 ${Object.entries(METRICS).map(([k, m]) => `<option value="${k}" ${k === activeMetric ? 'selected' : ''}>${m.label}</option>`).join('')}
               </select>
             </div>
           </div>
           <div id="norway-map-container"></div>
-          <div id="region-quick-pills" class="filter-pills" style="margin-top:12px;margin-bottom:0;"></div>
+          <div id="region-quick-pills" class="filter-pills" style="margin-top:10px;margin-bottom:0;"></div>
         </section>
 
-        <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="display:flex;flex-direction:column;gap:16px;">
           <section class="panel" id="region-detail-panel"></section>
 
-          <section class="panel">
+          <section class="panel-soft">
             <div class="panel-head">
               <div>
                 <h2 class="panel-title">Side-by-Side Region Comparator</h2>
-                <p class="panel-caption">Compare selected region against any peer</p>
+                <p class="panel-caption">Relative scale bars against selected peer</p>
               </div>
               <div class="field-group" style="min-width:190px;">
-                <label for="region-compare-select">Compare With</label>
+                <label for="region-compare-select">Compare with</label>
                 <select id="region-compare-select">
                   ${REGIONS.map((r) => `<option value="${r.code}" ${r.code === compareCode ? 'selected' : ''}>${r.name}</option>`).join('')}
                 </select>
@@ -61,13 +61,13 @@ export function renderRegions(root, initialCode = 'oslo') {
         </div>
       </div>
 
-      <section class="panel" style="margin-top:20px;">
+      <section class="panel" style="margin-top:18px;">
         <div class="panel-head">
           <div>
             <h2 class="panel-title">National Population Pyramid by 5-Year Age Group (2025)</h2>
             <p class="panel-caption">Resident headcount in thousands · Median age: 40.2 years · Old-age dependency ratio: 28.4 per 100 working-age</p>
           </div>
-          <span class="pill pill-domain">5.59M Total Residents</span>
+          <span class="status-published">5.59M Total Residents</span>
         </div>
         <div id="pop-pyramid-container"></div>
       </section>
@@ -95,7 +95,7 @@ export function renderRegions(root, initialCode = 'oslo') {
     });
 
     pillsBox.innerHTML = REGIONS.map((r) => `
-      <button type="button" class="filter-pill ${r.code === selectedCode ? 'active' : ''}" data-rcode="${r.code}" style="padding:4px 9px;font-size:0.76rem;">
+      <button type="button" class="filter-pill ${r.code === selectedCode ? 'active' : ''}" data-rcode="${r.code}" style="padding:4px 8px;font-size:0.75rem;">
         ${r.short} · ${r.name}
       </button>
     `).join('');
@@ -108,32 +108,31 @@ export function renderRegions(root, initialCode = 'oslo') {
     });
 
     detailPanel.innerHTML = `
-      <div class="panel-head" style="margin-bottom:8px;">
+      <div class="panel-head" style="margin-bottom:6px;">
         <div>
-          <span class="pill pill-domain">${reg.short}</span>
-          <h2 class="panel-title" style="margin-top:4px;">${reg.name}</h2>
+          <h2 class="panel-title">${reg.name} <span style="font-family:var(--font-sans);font-size:0.82rem;color:var(--cobalt);font-weight:700;">(${reg.short})</span></h2>
         </div>
-        <span class="pill pill-published">2025 Profile</span>
+        <span class="status-published">2025 Profile</span>
       </div>
-      <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-secondary);">${reg.summary}</p>
-      <div class="meta-list">
-        <div class="meta-item"><span>Population</span><strong class="num">${reg.population.toLocaleString('en-US')}</strong></div>
-        <div class="meta-item"><span>GDP / Capita</span><strong class="num">${Math.round(reg.gdpPerCapita / 1000).toLocaleString('en-US')}k NOK</strong></div>
-        <div class="meta-item"><span>Median Income</span><strong class="num">${reg.medianIncome.toLocaleString('en-US')} NOK</strong></div>
-        <div class="meta-item"><span>House Price / m²</span><strong class="num">${reg.housePriceSqm.toLocaleString('en-US')} NOK</strong></div>
-        <div class="meta-item"><span>Unemployment</span><strong class="num">${reg.unemployment}%</strong></div>
-        <div class="meta-item"><span>Higher Education</span><strong class="num">${reg.higherEduPct}%</strong></div>
-      </div>
-      <p style="margin:8px 0 0;font-size:0.82rem;color:var(--ink-secondary);"><strong>Key Industries:</strong> ${reg.industries}</p>
+      <p style="margin:0 0 10px;font-size:var(--text-sm);color:var(--ink-secondary);">${reg.summary}</p>
+      <dl class="kv-list">
+        <div class="kv-row"><dt>Resident population</dt><dd class="num">${reg.population.toLocaleString('en-US')}</dd></div>
+        <div class="kv-row"><dt>GDP per capita</dt><dd class="num">${Math.round(reg.gdpPerCapita / 1000).toLocaleString('en-US')}k NOK</dd></div>
+        <div class="kv-row"><dt>Median household income</dt><dd class="num">${reg.medianIncome.toLocaleString('en-US')} NOK</dd></div>
+        <div class="kv-row"><dt>Dwelling price per m²</dt><dd class="num">${reg.housePriceSqm.toLocaleString('en-US')} NOK</dd></div>
+        <div class="kv-row"><dt>AKU unemployment</dt><dd class="num">${reg.unemployment}%</dd></div>
+        <div class="kv-row"><dt>Higher education share</dt><dd class="num">${reg.higherEduPct}%</dd></div>
+      </dl>
+      <p style="margin:10px 0 0;font-size:var(--text-sm);color:var(--ink-secondary);"><strong>Key industries:</strong> ${reg.industries}</p>
     `;
 
     const rows = [
-      ['Population', reg.population.toLocaleString('en-US'), cmp.population.toLocaleString('en-US')],
-      ['GDP per Capita', `${Math.round(reg.gdpPerCapita / 1000).toLocaleString('en-US')}k NOK`, `${Math.round(cmp.gdpPerCapita / 1000).toLocaleString('en-US')}k NOK`],
-      ['Median Household Income', `${reg.medianIncome.toLocaleString('en-US')} NOK`, `${cmp.medianIncome.toLocaleString('en-US')} NOK`],
-      ['Housing Price / m²', `${reg.housePriceSqm.toLocaleString('en-US')} NOK`, `${cmp.housePriceSqm.toLocaleString('en-US')} NOK`],
-      ['Unemployment Rate', `${reg.unemployment}%`, `${cmp.unemployment}%`],
-      ['Renewable Power Share', `${reg.renewableShare}%`, `${cmp.renewableShare}%`],
+      ['Population', reg.population, cmp.population, (v) => v.toLocaleString('en-US')],
+      ['GDP per capita', reg.gdpPerCapita, cmp.gdpPerCapita, (v) => `${Math.round(v / 1000).toLocaleString('en-US')}k NOK`],
+      ['Median income', reg.medianIncome, cmp.medianIncome, (v) => `${v.toLocaleString('en-US')} NOK`],
+      ['Price / m²', reg.housePriceSqm, cmp.housePriceSqm, (v) => `${v.toLocaleString('en-US')} NOK`],
+      ['Unemployment', reg.unemployment, cmp.unemployment, (v) => `${v}%`],
+      ['Renewable power', reg.renewableShare, cmp.renewableShare, (v) => `${v}%`],
     ];
 
     compareBox.innerHTML = `
@@ -142,18 +141,29 @@ export function renderRegions(root, initialCode = 'oslo') {
           <thead>
             <tr>
               <th>Metric (2025)</th>
-              <th class="num">${reg.name}</th>
-              <th class="num">${cmp.name}</th>
+              <th class="num" style="color:var(--cobalt);">${reg.name}</th>
+              <th class="num" style="color:var(--vermilion);">${cmp.name}</th>
             </tr>
           </thead>
           <tbody>
-            ${rows.map(([label, a, b]) => `
-              <tr>
-                <td>${label}</td>
-                <td class="num"><strong>${a}</strong></td>
-                <td class="num">${b}</td>
-              </tr>
-            `).join('')}
+            ${rows.map(([label, a, b, fmt]) => {
+              const total = (a + b) || 1;
+              const pctA = Math.round((a / total) * 100);
+              const pctB = 100 - pctA;
+              return `
+                <tr>
+                  <td>
+                    ${label}
+                    <div class="cmp-bar-track" aria-hidden="true">
+                      <span class="cmp-bar-a" style="width:${pctA}%"></span>
+                      <span class="cmp-bar-b" style="width:${pctB}%"></span>
+                    </div>
+                  </td>
+                  <td class="num"><strong>${fmt(a)}</strong></td>
+                  <td class="num">${fmt(b)}</td>
+                </tr>
+              `;
+            }).join('')}
           </tbody>
         </table>
       </div>

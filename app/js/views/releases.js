@@ -18,14 +18,14 @@ export function renderReleases(root, mode = 'releases') {
             <h2 class="panel-title">Publication Schedule (2026)</h2>
             <p class="panel-caption">Filter by status or statistical domain</p>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
             <div class="segmented" role="group" aria-label="Release status">
               <button class="seg-btn active" type="button" data-status="all">All</button>
               <button class="seg-btn" type="button" data-status="Published">Published</button>
               <button class="seg-btn" type="button" data-status="Upcoming">Upcoming</button>
             </div>
-            <select id="rel-domain-filter" style="padding:6px 10px;border:1px solid var(--border-strong);border-radius:6px;">
-              <option value="all">All Domains</option>
+            <select id="rel-domain-filter" style="min-height:36px;padding:5px 10px;border:1px solid var(--border-strong);border-radius:4px;">
+              <option value="all">All domains</option>
               <option value="economy">Economy &amp; Accounts</option>
               <option value="prices">Prices &amp; Inflation</option>
               <option value="labour">Labour Market</option>
@@ -44,11 +44,11 @@ export function renderReleases(root, mode = 'releases') {
         <span class="section-sub">Reference standards applied across Varde series</span>
       </div>
 
-      <section class="domain-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <section class="split-grid" style="margin-top:0;">
         ${METHODOLOGY_SECTIONS.map((sec) => `
-          <article class="panel">
+          <article class="panel-soft">
             <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:1.05rem;color:var(--navy);">${sec.title}</h3>
-            <p style="margin:0;font-size:0.87rem;color:var(--ink-secondary);">${sec.body}</p>
+            <p style="margin:0;font-size:var(--text-sm);color:var(--ink-secondary);">${sec.body}</p>
           </article>
         `).join('')}
       </section>
@@ -78,11 +78,11 @@ export function renderReleases(root, mode = 'releases') {
           ${items.map((r) => `
             <tr>
               <td class="num" style="white-space:nowrap;"><strong>${r.date}</strong></td>
-              <td><span class="pill ${r.status === 'Published' ? 'pill-published' : 'pill-upcoming'}">${r.status}</span></td>
+              <td><span class="${r.status === 'Published' ? 'status-published' : 'status-upcoming'}">${r.status}</span></td>
               <td>${r.domainLabel}</td>
               <td>
                 <strong>${r.title}</strong><br>
-                <span style="font-size:0.8rem;color:var(--ink-secondary);">${r.summary}</span>
+                <span style="font-size:var(--text-sm);color:var(--ink-secondary);">${r.summary}</span>
               </td>
               <td style="white-space:nowrap;"><a href="#/indicator/${r.indicatorId}">View data →</a></td>
             </tr>

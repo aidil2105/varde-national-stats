@@ -32,12 +32,11 @@ export function renderIndicator(root, indicatorId) {
 
       <div class="page-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;">
         <div>
-          <span class="pill pill-domain" style="margin-bottom:6px;">${ind.domainLabel}</span>
           <h1>${ind.title}</h1>
           <p>${ind.summary}</p>
         </div>
-        <div class="field-group" style="min-width:250px;">
-          <label for="ind-switcher">Switch Indicator</label>
+        <div class="field-group" style="min-width:260px;">
+          <label for="ind-switcher">Switch indicator</label>
           <select id="ind-switcher">
             ${INDICATORS.map((item) => `<option value="${item.id}" ${item.id === ind.id ? 'selected' : ''}>${item.title}</option>`).join('')}
           </select>
@@ -45,7 +44,7 @@ export function renderIndicator(root, indicatorId) {
       </div>
 
       <div class="explorer-grid">
-        <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="display:flex;flex-direction:column;gap:16px;">
           <section class="panel">
             <div class="panel-head">
               <div>
@@ -68,10 +67,10 @@ export function renderIndicator(root, indicatorId) {
 
             <div class="chart-toolbar">
               <div id="ind-readout" class="hover-readout">Hover over a point to inspect value</div>
-              <div class="field-group" style="min-width:200px;">
+              <div class="field-group" style="min-width:210px;">
                 <label for="compare-select" class="sr-only">Overlay comparison series</label>
                 <select id="compare-select">
-                  <option value="">Overlay comparison series: None</option>
+                  <option value="">Compare with: None</option>
                   ${comparable.map((c) => `<option value="${c.id}">${c.shortTitle} (${c.unit.trim() || 'idx'})</option>`).join('')}
                 </select>
               </div>
@@ -80,7 +79,7 @@ export function renderIndicator(root, indicatorId) {
             <div id="ind-main-chart"></div>
           </section>
 
-          <section class="panel">
+          <section class="panel-soft">
             <div class="panel-head">
               <div>
                 <h2 class="panel-title">${ind.breakdownTitle}</h2>
@@ -91,36 +90,38 @@ export function renderIndicator(root, indicatorId) {
           </section>
         </div>
 
-        <aside style="display:flex;flex-direction:column;gap:18px;">
+        <aside style="display:flex;flex-direction:column;gap:16px;">
           <section class="panel">
-            <div class="panel-head" style="margin-bottom:8px;">
+            <div class="panel-head" style="margin-bottom:4px;">
               <h2 class="panel-title">Latest Figure</h2>
-              <span class="pill pill-published">${ind.latestPeriod}</span>
+              <span class="status-published">${ind.latestPeriod}</span>
             </div>
-            <div class="kpi-value num" style="font-size:2.1rem;">${ind.latestValue}</div>
-            <span class="kpi-delta ${ind.yoyDelta.startsWith('-') ? 'delta-down' : 'delta-up'}" style="margin-top:6px;">${ind.yoyDelta}</span>
-
-            <div class="meta-list">
-              <div class="meta-item"><span>Frequency</span><strong>${ind.frequency}</strong></div>
-              <div class="meta-item"><span>Base / Unit</span><strong>${ind.baseYear}</strong></div>
-              <div class="meta-item"><span>Next Release</span><strong class="num">${ind.nextRelease}</strong></div>
-              <div class="meta-item"><span>Observations</span><strong class="num">${ind.series.length} annual</strong></div>
+            <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px;">
+              <span class="kpi-value num" style="font-size:2.05rem;">${ind.latestValue}</span>
+              <span class="${ind.yoyDelta.startsWith('-') ? 'delta-down' : 'delta-up'}" style="font-size:var(--text-sm);">${ind.yoyDelta}</span>
             </div>
 
-            <p style="font-size:0.84rem;color:var(--ink-secondary);margin:8px 0 10px;"><strong>Methodology:</strong> ${ind.methodology}</p>
+            <dl class="kv-list">
+              <div class="kv-row"><dt>Frequency</dt><dd>${ind.frequency}</dd></div>
+              <div class="kv-row"><dt>Base / Unit</dt><dd>${ind.baseYear}</dd></div>
+              <div class="kv-row"><dt>Next Release</dt><dd class="num">${ind.nextRelease}</dd></div>
+              <div class="kv-row"><dt>Observations</dt><dd class="num">${ind.series.length} annual</dd></div>
+            </dl>
+
+            <p style="font-size:var(--text-sm);color:var(--ink-secondary);margin:10px 0;"><strong>Methodology:</strong> ${ind.methodology}</p>
 
             <div class="citation-box" id="citation-text">Varde Observatory (2026). "${ind.title}" [${ind.latestPeriod}: ${ind.latestValue}]. Source: ${ind.source}.</div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-              <button type="button" class="btn btn-outline" id="copy-citation-btn">Copy Citation</button>
-              <button type="button" class="btn btn-primary" id="export-csv-btn">Export CSV</button>
-              <button type="button" class="btn btn-outline" id="export-json-btn">Export JSON</button>
+              <button type="button" class="btn btn-outline" id="copy-citation-btn">Copy citation</button>
+              <button type="button" class="btn btn-primary" id="export-csv-btn">Download CSV</button>
+              <button type="button" class="btn btn-outline" id="export-json-btn">Download JSON</button>
             </div>
           </section>
 
-          <section class="panel">
+          <section class="panel-soft">
             <div class="panel-head">
               <h2 class="panel-title">Annual Data Table</h2>
-              <button type="button" class="btn btn-outline" id="sort-table-btn" style="padding:4px 9px;font-size:0.78rem;">Sort: Newest ↓</button>
+              <button type="button" class="btn btn-outline" id="sort-table-btn" style="min-height:30px;padding:3px 9px;">Order: Newest ↓</button>
             </div>
             <div class="table-wrap">
               <table class="data-table">
@@ -159,24 +160,24 @@ export function renderIndicator(root, indicatorId) {
         const diff = globalIdx > 0 ? Number((pt.value - prev).toFixed(2)) : 0;
         return { label: pt.period, value: diff };
       });
-      readoutEl.textContent = `Showing period-over-period change (${unitStr || 'units'}) across ${labels.length} years`;
-      renderBarChart(mainChartBox, { items, unit: unitStr === '%' ? ' pp' : '', color: '#146C78' });
+      readoutEl.textContent = `Period-over-period change (${unitStr || 'units'}) across ${labels.length} years`;
+      renderBarChart(mainChartBox, { items, unit: unitStr === '%' ? ' pp' : '', color: '#135D76' });
       return;
     }
 
     if (chartMode === 'bar') {
       const items = slice.map((pt) => ({ label: pt.period, value: pt.value }));
       readoutEl.textContent = `Bar view · Latest (${labels[labels.length - 1]}): ${slice[slice.length - 1].value}${ind.unit}`;
-      renderBarChart(mainChartBox, { items, unit: ind.unit, color: '#146C78' });
+      renderBarChart(mainChartBox, { items, unit: ind.unit, color: '#135D76' });
       return;
     }
 
-    const series = [{ name: ind.shortTitle, color: '#146C78', values: slice.map((p) => p.value) }];
+    const series = [{ name: ind.shortTitle, color: '#135D76', values: slice.map((p) => p.value) }];
     const cmp = comparable.find((c) => c.id === compareId);
     if (cmp) {
       series.push({
         name: cmp.shortTitle,
-        color: '#C45A28',
+        color: '#C94A29',
         values: cmp.series.slice(start).map((p) => p.value),
       });
     }
@@ -186,7 +187,9 @@ export function renderIndicator(root, indicatorId) {
       readoutEl.innerHTML = `<strong>${labels[idx]}</strong> — ${parts.join(' · ')}`;
     };
     showHover(labels.length - 1);
-    renderLineChart(mainChartBox, { labels, series, unit: cmp ? '' : ind.unit, onHover: showHover });
+
+    const refLine = !cmp && ind.id === 'cpi-inflation' ? { value: 2.0, label: '2.0% inflation target' } : null;
+    renderLineChart(mainChartBox, { labels, series, unit: cmp ? '' : ind.unit, refLine, onHover: showHover });
   }
 
   function paintTable() {
@@ -209,7 +212,7 @@ export function renderIndicator(root, indicatorId) {
     items: ind.breakdown,
     unit: ind.breakdownUnit,
     horizontal: true,
-    color: '#0D253F',
+    color: '#0B1B2B',
   });
 
   root.querySelector('#ind-switcher').addEventListener('change', (e) => {
@@ -243,7 +246,7 @@ export function renderIndicator(root, indicatorId) {
 
   sortBtn.addEventListener('click', () => {
     sortAsc = !sortAsc;
-    sortBtn.textContent = sortAsc ? 'Sort: Oldest ↑' : 'Sort: Newest ↓';
+    sortBtn.textContent = sortAsc ? 'Order: Oldest ↑' : 'Order: Newest ↓';
     paintTable();
   });
 
@@ -251,10 +254,10 @@ export function renderIndicator(root, indicatorId) {
     const txt = root.querySelector('#citation-text').textContent;
     try {
       await navigator.clipboard.writeText(txt);
-      e.target.textContent = 'Copied ✓';
-      setTimeout(() => { e.target.textContent = 'Copy Citation'; }, 1600);
+      e.target.textContent = 'Citation copied';
+      setTimeout(() => { e.target.textContent = 'Copy citation'; }, 1600);
     } catch {
-      e.target.textContent = 'Citation Ready';
+      e.target.textContent = 'Citation ready';
     }
   });
 

@@ -14,17 +14,17 @@ export function renderTopics(root, initialDomain = 'all') {
         <p>Browse all 16 official series across 6 domains. Every series links directly to interactive charts, breakdowns, and CSV downloads.</p>
       </div>
 
-      <div class="panel" style="margin-bottom:18px;">
+      <div class="panel-soft" style="margin-bottom:16px;">
         <div class="control-row" style="justify-content:space-between;">
           <div class="filter-pills" id="topic-pills" style="margin-bottom:0;">
-            <button type="button" class="filter-pill ${activeDomain === 'all' ? 'active' : ''}" data-domain="all">All Domains (${INDICATORS.length})</button>
+            <button type="button" class="filter-pill ${activeDomain === 'all' ? 'active' : ''}" data-domain="all">All domains (${INDICATORS.length})</button>
             ${DOMAINS.map((d) => `
               <button type="button" class="filter-pill ${activeDomain === d.slug ? 'active' : ''}" data-domain="${d.slug}">${d.title}</button>
             `).join('')}
           </div>
           <div class="field-group" style="min-width:220px;">
             <label for="topic-filter-input">Filter indicators</label>
-            <input id="topic-filter-input" type="search" placeholder="Filter by keyword...">
+            <input id="topic-filter-input" type="search" placeholder="Filter by keyword…">
           </div>
         </div>
       </div>
@@ -45,7 +45,7 @@ export function renderTopics(root, initialDomain = 'all') {
     });
 
     if (list.length === 0) {
-      cardsEl.innerHTML = `<div class="panel" style="grid-column:1/-1;"><p style="margin:0;">No indicators matched "${query}". Try clearing the filter.</p></div>`;
+      cardsEl.innerHTML = `<div class="panel-soft" style="grid-column:1/-1;"><p style="margin:0;">No indicators matched "${query}". Try clearing the filter.</p></div>`;
       return;
     }
 
@@ -60,18 +60,18 @@ export function renderTopics(root, initialDomain = 'all') {
               <span class="kpi-period">${ind.latestPeriod}</span>
             </div>
             <div class="kpi-title">${ind.title}</div>
-            <p style="margin:0 0 10px;font-size:0.81rem;color:var(--ink-secondary);">${ind.summary}</p>
+            <p style="margin:0 0 10px;font-size:var(--text-sm);color:var(--ink-secondary);">${ind.summary}</p>
           </div>
           <div class="kpi-mid">
             <div>
               <div class="kpi-value num">${ind.latestValue}</div>
-              <span class="kpi-delta delta-${trendClass}">${ind.yoyDelta}</span>
+              <span class="delta-${trendClass}" style="font-size:0.76rem;">${ind.yoyDelta}</span>
             </div>
-            ${renderSparkline(vals, trendClass === 'down' ? '#C45A28' : '#146C78')}
+            ${renderSparkline(vals, trendClass === 'down' ? '#C94A29' : '#135D76')}
           </div>
           <div class="kpi-foot">
             <span>${ind.source}</span>
-            <span>Open Explorer →</span>
+            <span>Open explorer →</span>
           </div>
         </a>
       `;
